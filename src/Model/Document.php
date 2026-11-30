@@ -10,6 +10,9 @@ final class Document extends AbstractF2Item
 
     public string $title;
     public string $description = '';
+    public string $fileType = '';
+    public string $contentType = '';
+    public int $size = 0;
     public ?\DateTimeImmutable $createdDate = null;
     public ?\DateTimeImmutable $modifiedDate = null;
 
@@ -22,6 +25,9 @@ final class Document extends AbstractF2Item
         $this->id = (int) $sxe->Id;
         $this->title = (string) $sxe->Title;
         $this->description = (string) $sxe->Description;
+        $this->fileType = (string) $sxe->FileType;
+        $this->contentType = (string) $sxe->ContentType;
+        $this->size = (int) $sxe->Size;
         $this->createdDate = $this->createDateTime($sxe->CreatedDate);
         $this->modifiedDate = $this->createDateTime($sxe->ModifiedDate);
 
