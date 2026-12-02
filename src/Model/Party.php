@@ -6,11 +6,11 @@ namespace ItkDev\F2ApiClient\Model;
 
 final class Party extends AbstractF2Item
 {
-    // @see resources/f2-rest-docs/f2-rest-docs-v13s.html#56
-
+    // @see resources/f2-rest-docs/f2-rest-docs-v13s.html#35
     public ?string $name = null;
     public ?string $email = null;
     public ?string $type = null;
+    // Internal identifier of party - displayed in F2 party details window
     public ?int $partyNumber = null;
 
     // @mago-ignore analysis:non-documented-property
@@ -38,10 +38,10 @@ final class Party extends AbstractF2Item
     public function apiSerialize(): array
     {
         return array_filter([
-            'name' => $this->name,
-            'email' => $this->email,
-            'type' => $this->type,
-            'partyNumber' => $this->partyNumber,
+            'Name' => $this->name,
+            'Email' => $this->email,
+            'Type' => $this->type,
+            'PartyNumber' => $this->partyNumber,
         ]);
     }
 }

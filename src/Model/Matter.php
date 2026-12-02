@@ -23,7 +23,7 @@ final class Matter extends AbstractF2Item
     public ?\DateTimeImmutable $modifiedDate = null;
     public ?Party $createdBy = null;
     public ?Party $modifiedBy = null;
-    public ?Party $responsible = null;
+    public Party|PartyReference|null $responsible = null;
 
     // @mago-ignore analysis:non-documented-property
     #[\Override]
