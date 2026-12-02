@@ -372,20 +372,17 @@ class ApiClient
 
     public function documentUpdate(Document $document, Document $updatedDocument, ?string $filename = null): bool
     {
-        $url = $document->links->getUrl('self');
-        $diff = $this->computeDiff($document, $updatedDocument);
-        if ($diff->getDiffCnt() > 0) {
-            $response = $this->request(Request::METHOD_PATCH, $url, [
-                'json' => $diff->getPatch()->jsonSerialize(),
-            ]);
-
-            if (Response::HTTP_OK !== $response->getStatusCode()) {
-                $message = sprintf('Cannot update document %s', $document);
-                throw $this->createRuntimeException($message, response: $response);
-            }
-        }
-
         if (null !== $filename) {
+            // Check that (content) type of new file content matches original content
+            $fileType = pathinfo($filename, PATHINFO_EXTENSION);
+            if ($fileType !== $document->fileType) {
+                $message = sprintf('Cannot upload file %s of type %s on document %s with type %s',
+                    basename($filename), $fileType,
+                    $document, $document->fileType,
+                );
+                throw $this->createRuntimeException($message);
+            }
+
             $fileHandle = fopen($filename, 'r');
             if (false === $fileHandle) {
                 $message = sprintf('Cannot open document file %s', $filename);
@@ -406,6 +403,19 @@ class ApiClient
 
             if (Response::HTTP_NO_CONTENT !== $response->getStatusCode()) {
                 $message = sprintf('Cannot update file on document %s', $document);
+                throw $this->createRuntimeException($message, response: $response);
+            }
+        }
+
+        $url = $document->links->getUrl('self');
+        $diff = $this->computeDiff($document, $updatedDocument);
+        if ($diff->getDiffCnt() > 0) {
+            $response = $this->request(Request::METHOD_PATCH, $url, [
+                'json' => $diff->getPatch()->jsonSerialize(),
+            ]);
+
+            if (Response::HTTP_OK !== $response->getStatusCode()) {
+                $message = sprintf('Cannot update document %s', $document);
                 throw $this->createRuntimeException($message, response: $response);
             }
         }
