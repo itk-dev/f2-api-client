@@ -7,4 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-[Unreleased]: https://github.com/itk-dev/f2-api-client
+## [1.0.0] - 2026-12-03
+
+* The first release.
+
+[Unreleased]: https://github.com/itk-dev/f2-api-client/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/itk-dev/f2-api-client/releases/tag/1.0.0
